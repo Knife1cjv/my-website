@@ -23,21 +23,21 @@ export interface Channel {
 }
 
 export const profile = {
-  name: '李一鸣',
-  latin: 'YIMING',
+  name: '吴坚',
+  latin: 'cjv666',
   title: '前端工程师',
-  city: '杭州',
+  city: '成都',
   timezone: 'GMT+8',
 
   badge: '2026 · 开放远程合作',
 
   /** 首屏大标题：前半句 + 渐变强调句 */
   headline: {
-    lead: '你好，我是李一鸣',
+    lead: '我叫吴坚',
     accent: '把想法做成界面',
   },
   intro:
-    '一名前端工程师，5 年 Web 经验，专注 Vue 生态与设计系统落地。喜欢把复杂的产品逻辑，收敛成简单好用的界面。',
+    '一名普通本科大学生，3年大专2年本科爱好科技，精通前端开发，熟悉多种编程语言，热爱开源社区，喜欢分享技术经验。',
 
   /** 填了地址就渲染成图片，留空则显示渐变占位卡 */
   avatar: '',
@@ -45,42 +45,41 @@ export const profile = {
   resumeUrl: '',
 
   socials: [
-    { label: 'GITHUB', href: 'https://github.com/' },
-    { label: 'EMAIL', href: 'mailto:hello@yiming.dev' },
-    { label: 'WECHAT', href: '#' },
-    { label: 'ZHIHU', href: '#' },
+    { label: 'GITHUB', href: 'https://github.com/Knife1cjv' },
+    { label: 'EMAIL', href: '3106775820@qq.com' },
+    // { label: 'WECHAT', href: '#' },
   ] as SocialLink[],
 
   stats: [
-    { value: '5', unit: '年', label: '前端经验' },
-    { value: '12', unit: '个', label: '上线项目' },
-    { value: '3', unit: '个', label: '开源作品' },
+    { value: '3', unit: '年', label: '前端经验' },
+    { value: 'n+', unit: '个', label: '个人作业' },
+    { value: '1', unit: '个', label: '开源作品' },
   ] as Stat[],
 
   about: [
-    '我在一家 B 端 SaaS 公司负责前端架构，从 0 到 1 搭过两套设计系统。日常关心的不是炫技，而是组件边界、可访问性、首屏加载这些不显眼却决定体验的部分。',
-    '工作之外写点东西、做开源、拍照片。这个站点是给自己留的一块自留地，也是我一直在维护的一件作品。',
+    '我是一名在校大学生，专注于前端开发。我喜欢创作一些独立web软件。',
+    '这是我个人创作的网站，记录了我在前端开发、开源项目、设计和创作方面的经验和作品。',
   ],
 
   /** 关于我里被加粗的关键词，会按顺序匹配第一处替换 */
   aboutHighlights: ['组件边界、可访问性、首屏加载'],
 
   facts: [
-    { k: '所在城市', v: '杭州' },
-    { k: '当前身份', v: '高级前端工程师' },
-    { k: '工作状态', v: '在职 · 接受咨询' },
-    { k: '响应时间', v: '24 小时内' },
+    { k: '所在城市', v: '成都' },
+    { k: '当前身份', v: '大学生' },
+    { k: '工作状态', v: '无工作' },
+    { k: '响应时间', v: '24 小时' },
   ] as Fact[],
 
-  contactLead: '有项目、合作，或者只是想聊聊界面和工具，都可以直接发邮件。工作日 24 小时内回复。',
+  contactLead: '交个朋友，有什么想法或建议和反馈欢迎各位大佬来骚扰我',
 
   channels: [
-    { label: '邮箱', value: 'hello@yiming.dev', href: 'mailto:hello@yiming.dev' },
-    { label: '微信', value: 'yiming_li' },
-    { label: 'GitHub', value: 'github.com/yiming', href: 'https://github.com/' },
+    { label: '邮箱', value: 'hello@yiming.dev', href: '3106775820@qq.com' },
+    { label: '微信', value: 'cjv666' },
+    { label: 'GitHub', value: 'github.com/Knife1cjv', href: 'https://github.com/Knife1cjv' },
   ] as Channel[],
 
-  /** 表单提交地址（Formspree / EmailJS 等）。留空则只做本地演示 */
+  /** 表单提交地址（Formspree / EmailJS 等）。留空*/
   formEndpoint: '',
 
   footerTagline: '把复杂的事做简单，把简单的事做干净。',

@@ -45,9 +45,9 @@ export default router
 
 /** 静态页面的标题（文章详情页由组件自己接管） */
 const titles: Record<string, string> = {
-  home: '李一鸣 · 前端工程师',
-  blog: '文章 · 李一鸣',
-  notfound: '页面未找到 · 李一鸣',
+  home: '吴坚· 个人开发者',
+  blog: '文章 · 吴坚',
+  notfound: '页面未找到 · 吴坚',
 }
 
 router.afterEach((to) => {

@@ -11,7 +11,7 @@ const nav = computed(() => neighbours(props.slug))
 watch(
   post,
   (value) => {
-    document.title = value ? `${value.title} · 李一鸣` : '文章未找到 · 李一鸣'
+    document.title = value ? `${value.title} · 吴坚` : '文章未找到 · 吴坚'
   },
   { immediate: true },
 )
