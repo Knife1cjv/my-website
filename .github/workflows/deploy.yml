@@ -1,0 +1,58 @@
+name: Deploy
+
+# push 到主分支自动构建并同步到服务器，也可在 Actions 页面手动触发
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+# 同一时间只跑一个部署，新提交会取消尚未完成的旧任务
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      # 构建里带 vue-tsc 类型检查，类型报错会直接卡住部署
+      - name: Build
+        run: npm run build
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          PORT="${SSH_PORT:-22}"
+          ssh-keyscan -p "$PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts
+          echo "DEPLOY_PORT=$PORT" >> "$GITHUB_ENV"
+
+      # --delete 必须保留：否则旧 hash 的 assets 会一直堆积，
+      # 而且 index.html 引用的文件与目录内容容易对不上
+      - name: Upload dist
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          rsync -avz --delete --chmod=D755,F644 \
+            -e "ssh -p ${DEPLOY_PORT} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            dist/ "${SSH_USER}@${SSH_HOST}:/var/www/my_blog/"
