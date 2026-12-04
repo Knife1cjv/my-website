@@ -62,7 +62,7 @@ export const profile = {
   ],
 
   /** 关于我里被加粗的关键词，会按顺序匹配第一处替换 */
-  aboutHighlights: ['组件边界、可访问性、首屏加载'],
+  aboutHighlights: ['前端开发', '独立web软件', '开源项目'],
 
   facts: [
     { k: '所在城市', v: '成都' },

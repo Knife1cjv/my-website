@@ -47,8 +47,8 @@ import { profile } from '../data/profile'
           </a>
         </div>
       </div>
-
-      <div class="portrait">
+      <!-- 照片模块 html -->
+      <!-- <div class="portrait">
         <div class="portrait-frame halftone">
           <img v-if="profile.avatar" :src="profile.avatar" :alt="profile.name" />
           <span v-else class="portrait-label">PORTRAIT 3:4</span>
@@ -57,7 +57,7 @@ import { profile } from '../data/profile'
         <span class="sticker s1">VUE 3</span>
         <span class="sticker s2">5 YRS</span>
         <span class="sticker s3">{{ profile.city }} · {{ profile.timezone }}</span>
-      </div>
+      </div> -->
     </div>
   </section>
 </template>
