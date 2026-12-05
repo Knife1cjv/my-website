@@ -46,7 +46,7 @@ export const profile = {
 
   socials: [
     { label: 'GITHUB', href: 'https://github.com/Knife1cjv' },
-    { label: 'EMAIL', href: '3106775820@qq.com' },
+    { label: 'EMAIL', href: '#' },
     // { label: 'WECHAT', href: '#' },
   ] as SocialLink[],
 
@@ -74,7 +74,7 @@ export const profile = {
   contactLead: '交个朋友，有什么想法或建议和反馈欢迎各位大佬来骚扰我',
 
   channels: [
-    { label: '邮箱', value: 'hello@yiming.dev', href: '3106775820@qq.com' },
+    { label: '邮箱', value: '3106775820@qq.com', href: '#' },
     { label: '微信', value: 'cjv666' },
     { label: 'GitHub', value: 'github.com/Knife1cjv', href: 'https://github.com/Knife1cjv' },
   ] as Channel[],
