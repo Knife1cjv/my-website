@@ -6,16 +6,17 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
-# 同一时间只跑一个部署，新提交会取消尚未完成的旧任务
+# 同一时间只跑一个部署。不能设 cancel-in-progress: true：
+# 传输被新提交半路杀掉时，远端旧 hash 的 assets 已被 --delete 删掉、
+# 新文件还没传完，这段时间访客看到的就是白屏。部署要排队，不要被取消。
 concurrency:
   group: deploy-production
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -23,7 +24,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Install dependencies
@@ -43,7 +44,15 @@ jobs:
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
           PORT="${SSH_PORT:-22}"
-          ssh-keyscan -p "$PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts
+          # ssh-keyscan 在端口不通/被拦时也会以 0 退出并输出空内容，
+          # 那样 rsync 只会报一句难懂的 Host key verification failed。
+          # 先落到临时文件、确认非空，再并入 known_hosts。
+          ssh-keyscan -p "$PORT" -H "$SSH_HOST" > /tmp/known_hosts_scanned 2>/dev/null
+          if [ ! -s /tmp/known_hosts_scanned ]; then
+            echo "::error::ssh-keyscan 未取到 ${SSH_HOST}:${PORT} 的主机密钥，请检查 SSH_HOST / SSH_PORT 与防火墙"
+            exit 1
+          fi
+          cat /tmp/known_hosts_scanned >> ~/.ssh/known_hosts
           echo "DEPLOY_PORT=$PORT" >> "$GITHUB_ENV"
 
       # --delete 必须保留：否则旧 hash 的 assets 会一直堆积，
@@ -54,5 +63,5 @@ jobs:
           SSH_USER: ${{ secrets.SSH_USER }}
         run: |
           rsync -avz --delete --chmod=D755,F644 \
-            -e "ssh -p ${DEPLOY_PORT} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            -e "ssh -p ${DEPLOY_PORT} -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
             dist/ "${SSH_USER}@${SSH_HOST}:/var/www/my_blog/"
