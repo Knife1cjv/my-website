@@ -1,5 +1,18 @@
-# Vue 3 + TypeScript + Vite
-
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
-
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+## 项目简介
+该项目为纯静态前端项目，采用Vue3+TS，使用vite构建，git管理项目
+## 技术栈
+前端：vue3 TS  
+云服务器部署：nginx
+## 主要目录结构
+src/  
+├─ data/          
+├─ content/       
+├─ utils/         
+├─ directives/    
+├─ router/        
+├─ components/    
+│  └─ ui/         
+├─ sections/      
+└─ views/         
+## 部署说明
+采用nginx静态托管，GitHub Actions全自动工作流程，本地推送远端后自动更新服务器
